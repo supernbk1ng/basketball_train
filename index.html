@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="7天篮球备赛训练计划可视化页面，支持今日训练高亮、训练打卡和投篮记录。"
+    />
+    <title>篮球备赛训练周计划</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar" aria-label="页面导航">
+          <a class="brand" href="#top" aria-label="返回顶部">
+            <span class="brand-mark">🏀</span>
+            <span>Basketball Train</span>
+          </a>
+          <div class="nav-links">
+            <a href="#schedule">周计划</a>
+            <a href="#detail">训练详情</a>
+            <a href="#records">记录</a>
+          </div>
+        </nav>
+
+        <section id="top" class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">4周备赛 · 每次训练快速查看</p>
+            <h1>7天篮球备赛训练计划</h1>
+            <p class="hero-text">
+              根据《一周安排总览.md》整理成可视化训练页：自动高亮今天，
+              一键查看每一天训练内容，并用本地打卡记录完成情况。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#today">查看今日训练</a>
+              <a class="button secondary" href="./一周安排总览.md">打开原始 Markdown</a>
+            </div>
+          </div>
+          <aside class="principle-card" aria-label="训练原则">
+            <span class="card-kicker">核心原则</span>
+            <div class="principle-grid">
+              <div>
+                <strong>3</strong>
+                <span>球场高质量训练</span>
+              </div>
+              <div>
+                <strong>2</strong>
+                <span>健身房功能训练</span>
+              </div>
+              <div>
+                <strong>1</strong>
+                <span>轻量恢复技术</span>
+              </div>
+              <div>
+                <strong>1</strong>
+                <span>完整休息日</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </header>
+
+      <main>
+        <section id="today" class="today-panel" aria-live="polite"></section>
+
+        <section id="schedule" class="section-block">
+          <div class="section-heading">
+            <p class="eyebrow">Weekly Overview</p>
+            <h2>一周安排总览</h2>
+            <p>点击任意一天，查看完整训练结构和当天打卡清单。</p>
+          </div>
+          <div id="schedule-grid" class="schedule-grid"></div>
+        </section>
+
+        <section id="detail" class="section-block detail-block"></section>
+
+        <section class="section-block insight-grid" aria-label="训练指标和进阶安排">
+          <article class="insight-card">
+            <div class="section-heading compact">
+              <p class="eyebrow">Shooting Volume</p>
+              <h2>每周投篮量建议</h2>
+            </div>
+            <div id="shooting-volume" class="data-table-wrap"></div>
+          </article>
+
+          <article class="insight-card">
+            <div class="section-heading compact">
+              <p class="eyebrow">Metrics</p>
+              <h2>关键指标</h2>
+            </div>
+            <div id="metrics" class="metric-list"></div>
+          </article>
+        </section>
+
+        <section id="records" class="section-block records-block">
+          <div class="section-heading">
+            <p class="eyebrow">Training Log</p>
+            <h2>训练记录</h2>
+            <p>数据只保存在当前浏览器，用来辅助你每次训练后复盘。</p>
+          </div>
+          <form id="record-form" class="record-form">
+            <label>
+              日期
+              <input id="record-date" name="date" type="date" required />
+            </label>
+            <label>
+              训练日
+              <select id="record-day" name="day" required></select>
+            </label>
+            <label>
+              罚球命中
+              <input id="free-throws-made" name="freeThrowsMade" type="number" min="0" placeholder="例如 15" />
+            </label>
+            <label>
+              罚球出手
+              <input id="free-throws-attempted" name="freeThrowsAttempted" type="number" min="0" placeholder="例如 20" />
+            </label>
+            <label>
+              100球挑战命中
+              <input id="challenge-made" name="challengeMade" type="number" min="0" max="100" placeholder="例如 62" />
+            </label>
+            <label class="wide">
+              备注
+              <textarea id="record-note" name="note" rows="3" placeholder="今天手感、疲劳度、需要改进的点"></textarea>
+            </label>
+            <button class="button primary wide" type="submit">保存记录</button>
+          </form>
+          <div id="record-list" class="record-list" aria-live="polite"></div>
+        </section>
+
+        <section class="section-block bottom-grid">
+          <article class="insight-card">
+            <div class="section-heading compact">
+              <p class="eyebrow">4-Week Ramp</p>
+              <h2>4周进阶方式</h2>
+            </div>
+            <div id="progression" class="timeline"></div>
+          </article>
+          <article class="insight-card">
+            <div class="section-heading compact">
+              <p class="eyebrow">Game Week</p>
+              <h2>比赛前一周调整</h2>
+            </div>
+            <div id="pregame" class="data-table-wrap"></div>
+          </article>
+        </section>
+
+        <section class="section-block standards-card">
+          <div class="section-heading compact">
+            <p class="eyebrow">Execution</p>
+            <h2>最重要的执行标准</h2>
+          </div>
+          <ol id="standards" class="standards-list"></ol>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>基于本地 Markdown 训练计划生成</span>
+        <span>适合手机训练时快速查看</span>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
